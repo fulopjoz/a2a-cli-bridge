@@ -8,7 +8,7 @@ sibling projects' issue trackers.
 
 ## Next
 
-- [ ] #1 Tests — stub-agent round trip, auth/cwd/write-mode rejections
+- [x] #1 Tests — stub-agent round trip, auth/cwd/write-mode rejections
       (unblocks everything below)
 - [ ] #2 CI — ruff (Pyflakes only) + pytest via setup-uv
 - [ ] #3 Streaming (SSE) — one-line card flag, the SDK does the rest

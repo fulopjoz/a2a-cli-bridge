@@ -43,7 +43,8 @@ AGENTS = {
 TIMEOUT_S = int(os.environ.get("A2A_TIMEOUT_S", "1800"))
 MAX_OUT = 200_000
 ALLOW_WRITE = os.environ.get("A2A_ALLOW_WRITE") == "1"
-TOKEN = (Path.home() / ".config/a2a-bridge/token").read_text().strip()
+TOKEN = Path(os.environ.get("A2A_TOKEN_PATH",
+                            Path.home() / ".config/a2a-bridge/token")).read_text().strip()
 if len(TOKEN) < 32:
     sys.exit("a2a-bridge: token missing or too short")
 ROOTS = [Path(p).expanduser().resolve() for p in
@@ -131,6 +132,7 @@ def main():
     if name not in AGENTS:
         sys.exit(f"usage: a2a_bridge.py {'|'.join(AGENTS)}")
     spec = AGENTS[name]
+    port = int(os.environ.get("A2A_PORT", spec["port"]))
     WORKDIR.mkdir(exist_ok=True)
     card = AgentCard(
         name=name, description=spec["desc"], version="0.1.0",
@@ -140,13 +142,13 @@ def main():
                            description="Runs one self-contained task and returns the final answer as text. "
                                        "Read-only tools unless the server allows write mode.")],
         supported_interfaces=[AgentInterface(protocol_binding="JSONRPC", protocol_version="1.0",
-                                             url=f"http://127.0.0.1:{spec['port']}/a2a")])
+                                             url=f"http://127.0.0.1:{port}/a2a")])
     handler = DefaultRequestHandler(agent_executor=CliExecutor(spec), task_store=InMemoryTaskStore(),
                                     agent_card=card)
     app = Starlette(routes=[*create_agent_card_routes(agent_card=card),
                             *create_jsonrpc_routes(request_handler=handler, rpc_url="/a2a")])
     app.add_middleware(Auth)
-    uvicorn.run(app, host="127.0.0.1", port=spec["port"], log_level="info")
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="info")
 
 
 if __name__ == "__main__":
