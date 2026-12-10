@@ -132,13 +132,15 @@ vendor-neutral Agent2Agent project
 specification and the official Python SDK (`a2a-sdk`) are Apache-2.0; this
 bridge is built directly on that SDK.
 
-Other projects expose coding-agent CLIs over A2A — including the project's
-own [`a2a-serve`](https://github.com/a2aproject/a2a-serve) and community
-adapters such as [`a2acode`](https://github.com/kanywst/a2acode) and
-[`coding-agent-a2a`](https://github.com/casabre/coding-agent-a2a) — but they
-focus on reach (messengers, team sharing, network exposure) or rich structured
-output. This bridge targets the opposite case: single-host delegation with
-conservative defaults.
+Other projects expose coding-agent CLIs over A2A as well — this bridge
+targets the opposite case: single-host delegation with conservative defaults.
+
+| Project | What it optimizes for |
+|---|---|
+| [`a2a-serve`](https://github.com/a2aproject/a2a-serve) *(official)* | Reach — messengers, team sharing, public URLs |
+| [`a2acode`](https://github.com/kanywst/a2acode) | Output fidelity — rich structured results |
+| [`coding-agent-a2a`](https://github.com/casabre/coding-agent-a2a) | Protocol breadth — A2A and MCP together |
+| **a2a-cli-bridge** *(this repo)* | Safety defaults — loopback-only, bearer token, read-only, no nested delegation |
 
 ## Limitations
 
