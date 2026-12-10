@@ -80,10 +80,16 @@ chmod 600 ~/.config/a2a-bridge/token
 ./a2a_bridge.py claude          # serves A2A on 127.0.0.1:9010
 ```
 
-As a systemd user unit (template in [`systemd/`](systemd/)):
+As a systemd user unit (template in [`systemd/`](systemd/)). The unit runs the
+scripts from `~/.local/share/a2a-bridge/`, and this also puts `a2a-send` on
+your `PATH`:
 
 ```sh
+mkdir -p ~/.local/share/a2a-bridge ~/.local/bin
+cp a2a_bridge.py a2a_send.py ~/.local/share/a2a-bridge/
+ln -sf ~/.local/share/a2a-bridge/a2a_send.py ~/.local/bin/a2a-send
 cp systemd/a2a-bridge@.service ~/.config/systemd/user/
+systemctl --user daemon-reload
 systemctl --user enable --now a2a-bridge@claude
 ```
 
@@ -93,6 +99,8 @@ systemctl --user enable --now a2a-bridge@claude
 ./a2a_send.py claude "Review src/auth.py for time-of-check-to-time-of-use bugs. Return findings as a list."
 ./a2a_send.py claude --cwd ~/projects/myapp "Summarize the architecture of this repo."
 ```
+
+After the systemd install above, `a2a-send` works the same way from anywhere.
 
 Exit code 0 means the task completed; the agent's final answer is printed to
 stdout. `--write` requests write mode (rejected unless the server enables it).
