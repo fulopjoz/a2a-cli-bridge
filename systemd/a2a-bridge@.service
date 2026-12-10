@@ -1,0 +1,17 @@
+# Systemd user unit template: one A2A bridge instance per agent.
+# Install to ~/.config/systemd/user/a2a-bridge@.service, then:
+#   systemctl --user enable --now a2a-bridge@claude
+[Unit]
+Description=A2A bridge for %i (127.0.0.1 only)
+After=network.target
+
+[Service]
+ExecStart=%h/.local/bin/uv run --script %h/.local/share/a2a-bridge/a2a_bridge.py %i
+Environment=PATH=%h/.local/bin:%h/bin:/usr/local/bin:/usr/bin:/bin
+# Uncomment to allow write-mode tasks (the agent may then edit files):
+# Environment=A2A_ALLOW_WRITE=1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

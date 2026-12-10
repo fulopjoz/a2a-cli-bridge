@@ -1,0 +1,5 @@
+# never commit the shared bearer token or agent-local config
+.config/
+token
+*.local.*
+__pycache__/
