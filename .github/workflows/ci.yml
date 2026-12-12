@@ -17,6 +17,7 @@ jobs:
           version: latest-known
           require-checksums: true
           enable-cache: true
+          cache-dependency-glob: a2a_*.py
       - run: uv python install 3.12
       - name: Lint
         run: uvx ruff check --select F .

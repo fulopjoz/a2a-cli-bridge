@@ -10,7 +10,7 @@ sibling projects' issue trackers.
 
 - [x] #1 Tests — stub-agent round trip, auth/cwd/write-mode rejections
       (unblocks everything below)
-- [ ] #2 CI — ruff (Pyflakes only) + pytest via setup-uv
+- [x] #2 CI — ruff (Pyflakes only) + pytest via setup-uv
 - [ ] #3 Streaming (SSE) — one-line card flag, the SDK does the rest
 - [ ] #3 `A2A_MAX_CONCURRENT` env var
 - [ ] #3 Client deadline derived from `A2A_TIMEOUT_S`
