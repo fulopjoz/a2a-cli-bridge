@@ -119,7 +119,20 @@ or stdin, and prints its answer works.
 | `A2A_TIMEOUT_S` | `1800` | Per-task timeout |
 | `A2A_ALLOW_WRITE` | off | `1` enables write-mode tasks |
 | `A2A_ROOTS` | `~:/tmp` | Colon-separated allowed task working directories |
-| `~/.config/a2a-bridge/token` | — | Shared bearer token (min 32 chars) |
+| `A2A_TOKEN_PATH` | `~/.config/a2a-bridge/token` | Bearer token file (min 32 chars) |
+| `A2A_PORT` | from the `AGENTS` entry | Port override (server and client) |
+
+`GET /.well-known/agent-card.json` needs no token and answers only while the
+server is up — use it as a health endpoint for monitoring probes.
+
+### Tests
+
+```sh
+uv run --with pytest pytest tests/ -q
+```
+
+The suite launches the server against a stub agent (a shell script on
+`PATH`), so it needs only `uv` and runs no real CLI.
 
 ## Background
 

@@ -33,9 +33,11 @@ async def main():
     if os.environ.get("A2A_DEPTH"):
         sys.exit("a2a-send: refused, this process was itself started by an A2A task (no nested delegation)")
     text = a.task or sys.stdin.read()
-    token = (Path.home() / ".config/a2a-bridge/token").read_text().strip()
+    token = Path(os.environ.get("A2A_TOKEN_PATH",
+                                Path.home() / ".config/a2a-bridge/token")).read_text().strip()
     http = httpx.AsyncClient(timeout=60, headers={"Authorization": f"Bearer {token}"})
-    client = await create_client(f"http://127.0.0.1:{PORTS[a.agent]}",
+    port = int(os.environ.get("A2A_PORT", PORTS[a.agent]))
+    client = await create_client(f"http://127.0.0.1:{port}",
                                  client_config=ClientConfig(httpx_client=http, polling=True, streaming=False))
     req = SendMessageRequest(message=Message(role=Role.ROLE_USER, message_id=str(uuid.uuid4()),
                                              parts=[Part(text=text)]))
